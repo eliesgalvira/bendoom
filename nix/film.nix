@@ -14,6 +14,9 @@ in
 (writers.writeNuBin "bendoom-film" /* nu */ ''
   # Encodes a demo Bendoom recorded as an MP4, 35 frames a second.
   def main [demo: path, video: path] {
+    if ($video | path exists) {
+      error make --unspanned {msg: $"($video) already exists. Choose another output filename."}
+    }
     let scratch = mktemp --directory
     let audio_hex = $scratch | path join audio.hex
     let audio_raw = $scratch | path join audio.raw
