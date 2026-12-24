@@ -141,14 +141,6 @@ def Sim.chase.step.met(m: S.Sim.Body, th: H.Thing, +id: U32, +level: L.Level, +x
   Sim.chase.step.fit(z, height, th, id, level, ox, oy, x, y, radius,
     S.Sim.check.met(met, level, S.Body{i, x, y, z, radius, height, flags}, 3), s)
 
-# Doom's P_TryMove for a thing of the population: its position check at
-# the place with mask 3, so the lines that block monsters stop it as
-# well; the rules P_TryMove adds, the ledge among them; the relink; and
-# the walk-over specials the move crossed.
-def Sim.chase.step(+th: H.Thing, +id: U32, +level: L.Level, +x: U32, +y: U32, +s: S.State) -> S.Sim.Walk:
-  Sim.chase.step.met(S.Sim.body.of(th), th, id, level, x, y,
-    S.Sim.met(level, S.State.things(s), S.State.player(s), S.Sim.Body.at(S.Sim.body.of(th), x, y)), s)
-
 # P_Move's blocked branch: with no special line in the way the move
 # simply failed; with one, the thing stops where it is and presses each,
 # the last gathered first, and counts as having moved if any opened.

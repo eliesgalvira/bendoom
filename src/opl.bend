@@ -518,10 +518,6 @@ def Opl.Frames.out(f: Opl.Frames) -> List<&2, U32>:
   Frames{opl, out} = f
   out
 
-def Opl.Frames.clear(f: Opl.Frames) -> Opl.Frames:
-  Frames{opl, out} = f
-  Frames{opl, []}
-
 def Opl.Frames.queue(+ws: List<&2, Opl.Write>, f: Opl.Frames) -> Opl.Frames:
   Frames{opl, out} = f
   Frames{Opl.queue(ws, opl), out}
