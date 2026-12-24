@@ -30,12 +30,13 @@ jobs:
     timeout-minutes: 240
     steps:
       - uses: actions/checkout@v7
-      - name: Add bounded ARM Linux build swap
-        if: matrix.system == 'aarch64-linux'
+      - name: Add bounded Linux build swap
+        if: runner.os == 'Linux'
         run: |
           free -h
           swapon --show
-          sudo fallocate -l 4G "$RUNNER_TEMP/bendoom-ci.swap"
+          # AWS-hosted runners freeze when they swap to blocks never written before.
+          sudo dd if=/dev/zero of="$RUNNER_TEMP/bendoom-ci.swap" bs=1M count=4096 oflag=direct
           sudo chmod 600 "$RUNNER_TEMP/bendoom-ci.swap"
           sudo mkswap "$RUNNER_TEMP/bendoom-ci.swap"
           sudo swapon "$RUNNER_TEMP/bendoom-ci.swap"
@@ -101,14 +102,14 @@ jobs:
           name: website
           path: website/
           if-no-files-found: error
-      - name: Diagnose ARM Linux memory failure
-        if: failure() && matrix.system == 'aarch64-linux'
+      - name: Diagnose Linux memory failure
+        if: failure() && runner.os == 'Linux'
         run: |
           free -h
           swapon --show
           sudo journalctl -k -b --no-pager -n 300 || true
-      - name: Remove ARM Linux build swap
-        if: always() && matrix.system == 'aarch64-linux'
+      - name: Remove Linux build swap
+        if: always() && runner.os == 'Linux'
         run: |
           swap="$RUNNER_TEMP/bendoom-ci.swap"
           if swapon --show=NAME --noheadings --raw | grep -Fxq "$swap"; then
