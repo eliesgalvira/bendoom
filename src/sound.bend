@@ -30,12 +30,6 @@ def Sound.sawful() -> U32:
 def Sound.sawhit() -> U32:
   13
 
-def Sound.firsht() -> U32:
-  16
-
-def Sound.firxpl() -> U32:
-  17
-
 def Sound.claw() -> U32:
   55
 

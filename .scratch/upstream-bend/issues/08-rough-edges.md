@@ -10,5 +10,4 @@ Potential upstream requests observed on Bend e6676b0. Recheck against the curren
 - **`is` and `where` cannot be names,** and the guide has no list of reserved words. The error is clear.
 - **A proof of an equation can be used once and cannot be erased.** `+h` on one gives `expected : Data / observed : Type`; `-h` gives `expected : -e / observed : e`. The guide's "erased variables can only appear in types and proofs" reads as if `-h` should work.
 - **`bend -o` cannot link an extra library.** It adds `-lX11` and `-lasound` when it sees their headers and reads only `CC` and `CUDA_HOME`. An effect that needs another library has to be built by hand from `bend -o file.c`.
-- **A program cannot read its command line.** The binary accepts only `--threads`, `--gpu`, `--gpu-build` and `--help`. We pass the WAD's path in `BENDOOM_IWAD`.
 - **The X11 window has no class name, no position and no fullscreen,** and its smallest size equals its largest, so a tiling desktop floats it. niri shows `App ID: (unset)`, and a window rule has to match on the title.
