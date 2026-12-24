@@ -75,7 +75,7 @@ def --wrapped main [...args: string] {
   ^$env.REAL_TAR ...$args
   "" | save ($env.READY | path join ($nu.pid | into string))
   for _ in 0..<100 {
-    if (ls $env.READY | length) == 2 { return }
+    if (ls $env.READY | length) >= 2 { return }
     sleep 50ms
   }
   error make {msg: "Concurrent extraction did not reach the barrier"}
@@ -108,6 +108,11 @@ def --wrapped main [...args: string] {
   assert ($rejected.exit_code != 0) 'A checksum mismatch must fail'
   assert not ($cache | path join bendoom $wrong_digest | path exists)
   assert equal (ls $ready | length) 2 'A corrupt archive reached extraction'
+  $'($digest)  ($asset)(char newline)' | save --force ($dir | path join SHA256SUMS)
+  rm --recursive ($dest | path expand)
+  let relinked = with-env $fixture_env { ^$shell tools/play.sh relinked | complete }
+  assert equal $relinked.exit_code 0 'A dangling cache link blocked the install'
+  assert equal ($relinked.stdout | str trim) relinked
   print $'PASS ($shell): concurrent installs publish one bundle; cached launch reuses it'
 }
 
