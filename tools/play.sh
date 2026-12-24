@@ -51,6 +51,7 @@ if [ ! -x "$dest/bendoom" ]; then
   unpack=$(mktemp -d "$cache/.bundle.XXXXXX")
   tar -xzf "$scratch/$asset" -C "$unpack"
   test -x "$unpack/bendoom"
+  [ ! -L "$dest" ] || [ -e "$dest" ] || rm -f -- "$dest"
   ln -sn "$(basename "$unpack")" "$dest" 2>/dev/null || test -x "$dest/bendoom"
 fi
 cleanup
